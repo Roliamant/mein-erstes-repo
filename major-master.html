@@ -1,0 +1,1595 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Major Master</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-2: #eaedf2;
+  --ink: #171a20;
+  --ink-2: #555b66;
+  --ink-3: #868c98;
+  --line: #dde1e8;
+  --line-strong: #c3c9d4;
+  --accent: #3452b4;
+  --accent-ink: #ffffff;
+  --accent-text: #2c46a0;
+  --accent-soft: #e4e9f9;
+  --good: #0ca30c;
+  --good-ink: #ffffff;
+  --good-bg: rgba(12, 163, 12, 0.12);
+  --warn: #fab219;
+  --warn-ink: #4a3800;
+  --warn-bg: rgba(250, 178, 25, 0.16);
+  --bad: #d03b3b;
+  --bad-ink: #ffffff;
+  --bad-bg: rgba(208, 59, 59, 0.11);
+  --shadow: 0 10px 30px rgba(23, 26, 32, 0.14);
+  --font-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d0e11;
+    --surface: #17191e;
+    --surface-2: #23262d;
+    --ink: #eef0f4;
+    --ink-2: #b3b8c2;
+    --ink-3: #7f8592;
+    --line: #2b2e36;
+    --line-strong: #3c404a;
+    --accent: #5f7ae0;
+    --accent-ink: #ffffff;
+    --accent-text: #97a8f0;
+    --accent-soft: #232a45;
+    --good: #0ca30c;
+    --good-ink: #ffffff;
+    --good-bg: rgba(12, 163, 12, 0.22);
+    --warn: #fab219;
+    --warn-ink: #4a3800;
+    --warn-bg: rgba(250, 178, 25, 0.20);
+    --bad: #d03b3b;
+    --bad-ink: #ffffff;
+    --bad-bg: rgba(208, 59, 59, 0.24);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d0e11;
+  --surface: #17191e;
+  --surface-2: #23262d;
+  --ink: #eef0f4;
+  --ink-2: #b3b8c2;
+  --ink-3: #7f8592;
+  --line: #2b2e36;
+  --line-strong: #3c404a;
+  --accent: #5f7ae0;
+  --accent-ink: #ffffff;
+  --accent-text: #97a8f0;
+  --accent-soft: #232a45;
+  --good: #0ca30c;
+  --good-ink: #ffffff;
+  --good-bg: rgba(12, 163, 12, 0.22);
+  --warn: #fab219;
+  --warn-ink: #4a3800;
+  --warn-bg: rgba(250, 178, 25, 0.20);
+  --bad: #d03b3b;
+  --bad-ink: #ffffff;
+  --bad-bg: rgba(208, 59, 59, 0.24);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+body.panel-offen { padding-bottom: 190px; }
+
+.shell { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+
+/* ---------- Kopf ---------- */
+header.kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.marke h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.marke h1 .logo-num {
+  font-family: var(--font-num);
+  font-weight: 600;
+  color: var(--accent-text);
+}
+.marke p { margin: 2px 0 0; color: var(--ink-2); font-size: 14px; }
+
+.seg {
+  display: inline-flex;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+.seg button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-num);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.seg button:not([aria-pressed="true"]):hover { color: var(--ink); }
+
+/* ---------- Reiter ---------- */
+nav.reiter {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid var(--line);
+  margin-bottom: 24px;
+}
+nav.reiter button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 10px 16px 8px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+}
+nav.reiter button[aria-selected="true"] {
+  color: var(--accent-text);
+  border-bottom-color: var(--accent);
+}
+nav.reiter button:hover { color: var(--ink); }
+
+/* ---------- Allgemein ---------- */
+.karte {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+}
+.hinweis { color: var(--ink-3); font-size: 13px; }
+button:focus-visible, select:focus-visible, input:focus-visible,
+textarea:focus-visible, summary:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+kbd {
+  font-family: var(--font-num);
+  font-size: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: var(--ink-2);
+}
+.warnbanner {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+/* ---------- Abfrage ---------- */
+.quiz-einstellungen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.feld { display: flex; flex-direction: column; gap: 4px; }
+.feld label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+.feld select {
+  appearance: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 7px 30px 7px 10px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23868c98' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+.quiz-karte { text-align: center; padding: 28px 20px 24px; }
+.quiz-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-bottom: 8px;
+}
+.tally { display: inline-flex; gap: 10px; font-family: var(--font-num); font-size: 12px; }
+.tally span { display: inline-flex; align-items: center; gap: 4px; }
+.punkt {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 3px;
+}
+.punkt.p { background: var(--good); }
+.punkt.g { background: var(--warn); }
+.punkt.s { background: var(--bad); }
+.punkt.n { background: var(--line-strong); }
+
+.grosse-zahl {
+  font-family: var(--font-num);
+  font-weight: 600;
+  font-size: clamp(72px, 16vw, 128px);
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  margin: 8px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.bisher { min-height: 24px; font-size: 14px; color: var(--ink-2); margin: 2px 0 18px; }
+.bisher .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.tag.t-perfekt { background: var(--good-bg); color: var(--ink); border: 1px solid var(--good); }
+.tag.t-gut     { background: var(--warn-bg); color: var(--ink); border: 1px solid var(--warn); }
+.tag.t-schwach { background: var(--bad-bg);  color: var(--ink); border: 1px solid var(--bad); }
+
+.rate-reihe {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+.btn-rate {
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 12px;
+  padding: 14px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--line-strong);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.btn-rate .t { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 6px; }
+.btn-rate .u { font-size: 12px; color: var(--ink-2); }
+.btn-rate .glyph {
+  font-family: var(--font-num);
+  font-size: 13px;
+  width: 20px; height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+.btn-rate.b-perfekt { border-color: var(--good); background: var(--good-bg); }
+.btn-rate.b-perfekt .glyph { background: var(--good); color: var(--good-ink); }
+.btn-rate.b-gut { border-color: var(--warn); background: var(--warn-bg); }
+.btn-rate.b-gut .glyph { background: var(--warn); color: var(--warn-ink); }
+.btn-rate.b-schwach { border-color: var(--bad); background: var(--bad-bg); }
+.btn-rate.b-schwach .glyph { background: var(--bad); color: var(--bad-ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .btn-rate:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .btn-rate:active { transform: translateY(0); }
+}
+
+.quiz-fuss {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+.btn-leise {
+  appearance: none;
+  font: inherit;
+  font-size: 14px;
+  background: transparent;
+  border: 0;
+  color: var(--accent-text);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+.btn-leise:hover { background: var(--accent-soft); }
+.btn-leise:disabled { color: var(--ink-3); cursor: default; background: transparent; }
+
+.wort-box { max-width: 420px; margin: 18px auto 0; text-align: left; }
+.wort-box summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--accent-text);
+  font-weight: 600;
+  list-style-position: inside;
+}
+.wort-box input {
+  width: 100%;
+  margin-top: 8px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 9px 12px;
+}
+.kbd-hilfe {
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--ink-3);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+}
+.kbd-hilfe span { display: inline-flex; align-items: center; gap: 5px; }
+
+.quiz-ende { text-align: center; padding: 40px 20px; }
+.quiz-ende .gross { font-size: 44px; line-height: 1; }
+.quiz-ende h2 { margin: 12px 0 6px; font-size: 22px; }
+.quiz-ende p { color: var(--ink-2); margin: 0 0 18px; }
+.btn-primaer {
+  appearance: none;
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 22px;
+  cursor: pointer;
+}
+.btn-primaer:hover { filter: brightness(1.08); }
+
+/* ---------- Master ---------- */
+.stat-reihe {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.stat-kachel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.stat-kachel .kopfzeile {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-2);
+}
+.chip {
+  width: 18px; height: 18px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-num);
+  font-size: 11px;
+  flex: none;
+}
+.chip.c-perfekt { background: var(--good); color: var(--good-ink); }
+.chip.c-gut { background: var(--warn); color: var(--warn-ink); }
+.chip.c-schwach { background: var(--bad); color: var(--bad-ink); }
+.chip.c-offen { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line-strong); }
+.stat-kachel .wert { font-family: var(--font-num); font-weight: 600; font-size: 26px; margin-top: 4px; }
+.stat-kachel .anteil { font-size: 12px; color: var(--ink-3); }
+
+.balken {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--surface-2);
+  margin-bottom: 20px;
+}
+.balken div, .block-mini div { border-radius: 2px; min-width: 0; }
+.b-perfekt { background: var(--good); }
+.b-gut { background: var(--warn); }
+.b-schwach { background: var(--bad); }
+.b-offen { background: var(--line-strong); }
+
+.filter-reihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  align-items: center;
+}
+.filter-reihe .titel { font-size: 13px; color: var(--ink-2); margin-right: 4px; }
+.chip-btn {
+  appearance: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 5px 14px;
+  cursor: pointer;
+}
+.chip-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.grid-wrap { overflow-x: auto; padding-bottom: 4px; }
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(34px, 1fr));
+  gap: 5px;
+  min-width: 400px;
+}
+.cell {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-family: var(--font-num);
+  font-weight: 500;
+  font-size: 13px;
+  border-radius: 7px;
+  padding: 8px 2px;
+  cursor: pointer;
+  position: relative;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.15s ease;
+}
+.cell::after {
+  content: attr(data-g);
+  position: absolute;
+  top: 1px;
+  right: 4px;
+  font-size: 9px;
+  opacity: 0.85;
+}
+.cell.r-perfekt { background: var(--good-bg); border-color: var(--good); color: var(--ink); }
+.cell.r-perfekt::after { color: var(--good); }
+.cell.r-gut { background: var(--warn-bg); border-color: var(--warn); color: var(--ink); }
+.cell.r-gut::after { color: var(--ink-2); }
+.cell.r-schwach { background: var(--bad-bg); border-color: var(--bad); color: var(--ink); }
+.cell.r-schwach::after { color: var(--bad); }
+.cell:hover { border-color: var(--accent); }
+.cell.ausgewaehlt { outline: 2px solid var(--accent); outline-offset: 1px; }
+.grid-wrap[data-filter="perfekt"] .cell:not(.r-perfekt),
+.grid-wrap[data-filter="gut"] .cell:not(.r-gut),
+.grid-wrap[data-filter="schwach"] .cell:not(.r-schwach),
+.grid-wrap[data-filter="offen"] .cell:not(.r-offen) { opacity: 0.18; }
+
+details.block { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin-bottom: 10px; }
+details.block summary {
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  font-family: var(--font-num);
+  font-weight: 600;
+  font-size: 15px;
+  list-style: none;
+}
+details.block summary::-webkit-details-marker { display: none; }
+details.block summary::before {
+  content: "";
+  border: solid var(--ink-3);
+  border-width: 0 2px 2px 0;
+  padding: 3px;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+  flex: none;
+}
+details.block[open] summary::before { transform: rotate(45deg); }
+details.block .block-mini {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  width: 130px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--surface-2);
+  margin-left: auto;
+}
+details.block .block-zahlen { font-size: 12px; color: var(--ink-3); font-weight: 500; }
+details.block .inhalt { padding: 4px 16px 16px; }
+
+/* Bearbeitungs-Leiste */
+.panel {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: min(600px, calc(100vw - 24px));
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  z-index: 40;
+}
+.panel .zeile1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.panel .slot-name { font-family: var(--font-num); font-weight: 600; font-size: 20px; }
+.panel .datum { font-size: 12px; color: var(--ink-3); }
+.panel .schliessen {
+  appearance: none;
+  border: 0;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-left: auto;
+  flex: none;
+}
+.panel .zeile2 { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.btn-klein {
+  appearance: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--line-strong);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-klein .glyph { font-family: var(--font-num); font-size: 11px; }
+.btn-klein.k-perfekt[aria-pressed="true"] { background: var(--good-bg); border-color: var(--good); }
+.btn-klein.k-gut[aria-pressed="true"] { background: var(--warn-bg); border-color: var(--warn); }
+.btn-klein.k-schwach[aria-pressed="true"] { background: var(--bad-bg); border-color: var(--bad); }
+.btn-klein.k-offen[aria-pressed="true"] { background: var(--surface-2); border-color: var(--ink-3); }
+.panel input[type="text"] {
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+/* ---------- Daten ---------- */
+.daten-abschnitt { margin-bottom: 24px; }
+.daten-abschnitt h2 { font-size: 17px; margin: 0 0 6px; }
+.daten-abschnitt p { font-size: 14px; color: var(--ink-2); margin: 0 0 10px; max-width: 65ch; }
+textarea.json {
+  width: 100%;
+  min-height: 140px;
+  font-family: var(--font-num);
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+.btn-zeile { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+.btn-sekundaer {
+  appearance: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 9px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.btn-sekundaer:hover { border-color: var(--accent); color: var(--accent-text); }
+.btn-gefahr { border-color: var(--bad); color: var(--bad); background: var(--surface); }
+.btn-gefahr:hover { background: var(--bad-bg); border-color: var(--bad); color: var(--ink); }
+.btn-gefahr.scharf { background: var(--bad); color: var(--bad-ink); }
+.radio-zeile { display: flex; gap: 16px; font-size: 14px; margin: 8px 0; flex-wrap: wrap; }
+.radio-zeile label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 9px 20px;
+  z-index: 60;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 560px) {
+  .rate-reihe { grid-template-columns: 1fr; }
+  .stat-reihe { grid-template-columns: repeat(2, 1fr); }
+  header.kopf { align-items: flex-start; flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="kopf">
+    <div class="marke">
+      <h1><span class="logo-num">0–9</span> Major Master</h1>
+      <p>Slot-Bewertung für dein 99er- und 999er-System</p>
+    </div>
+    <div class="seg" role="group" aria-label="System wählen">
+      <button type="button" id="sys99" aria-pressed="true">99er</button>
+      <button type="button" id="sys999" aria-pressed="false">999er</button>
+    </div>
+  </header>
+
+  <div id="speicherWarnung" class="warnbanner" hidden>
+    ⚠️ Dieser Browser erlaubt kein lokales Speichern – Bewertungen gehen beim Schließen
+    verloren. Sichere deinen Stand über den Reiter <strong>Daten</strong> (JSON kopieren).
+  </div>
+
+  <nav class="reiter" role="tablist" aria-label="Bereiche">
+    <button type="button" role="tab" id="tabQuiz" aria-selected="true" aria-controls="ansichtQuiz">Abfrage</button>
+    <button type="button" role="tab" id="tabMaster" aria-selected="false" aria-controls="ansichtMaster">Master</button>
+    <button type="button" role="tab" id="tabDaten" aria-selected="false" aria-controls="ansichtDaten">Daten</button>
+  </nav>
+
+  <!-- ========== Abfrage ========== -->
+  <section id="ansichtQuiz" role="tabpanel" aria-labelledby="tabQuiz">
+    <div class="quiz-einstellungen">
+      <div class="feld">
+        <label for="wahlBereich">Bereich</label>
+        <select id="wahlBereich"></select>
+      </div>
+      <div class="feld">
+        <label for="wahlPool">Welche Slots</label>
+        <select id="wahlPool">
+          <option value="offen">Alle außer Perfekt</option>
+          <option value="unbewertet">Nur Unbewertete</option>
+          <option value="uebung">Schwach + Gut</option>
+          <option value="schwach">Nur Schwache</option>
+          <option value="alle">Alle – auch Perfekt</option>
+        </select>
+      </div>
+      <div class="feld">
+        <label for="wahlReihenfolge">Reihenfolge</label>
+        <select id="wahlReihenfolge">
+          <option value="zufall">Zufällig</option>
+          <option value="aufsteigend">Aufsteigend</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="karte quiz-karte" id="quizKarte">
+      <div class="quiz-status">
+        <span id="quizFortschritt"></span>
+        <span class="tally" id="quizTally" aria-label="Bilanz dieser Runde"></span>
+      </div>
+      <div class="grosse-zahl" id="quizZahl">00</div>
+      <div class="bisher" id="quizBisher"></div>
+      <div class="rate-reihe">
+        <button type="button" class="btn-rate b-perfekt" id="btnPerfekt">
+          <span class="t"><span class="glyph">✓</span>Perfekt</span>
+          <span class="u">sitzt für immer – nie mehr anfassen</span>
+          <kbd>1</kbd>
+        </button>
+        <button type="button" class="btn-rate b-gut" id="btnGut">
+          <span class="t"><span class="glyph">~</span>Gut</span>
+          <span class="u">funktioniert, darf noch reifen</span>
+          <kbd>2</kbd>
+        </button>
+        <button type="button" class="btn-rate b-schwach" id="btnSchwach">
+          <span class="t"><span class="glyph">!</span>Schwach</span>
+          <span class="u">hakt – braucht neue Arbeit</span>
+          <kbd>3</kbd>
+        </button>
+      </div>
+      <div class="quiz-fuss">
+        <button type="button" class="btn-leise" id="btnSkip">Überspringen ⟶</button>
+        <button type="button" class="btn-leise" id="btnUndo" disabled>⟲ Rückgängig</button>
+      </div>
+      <details class="wort-box" id="wortBox">
+        <summary id="wortSummary">Wort / Bild anzeigen</summary>
+        <input type="text" id="quizWort" placeholder="Dein Merkbild für diesen Slot (optional)" autocomplete="off">
+      </details>
+      <div class="kbd-hilfe">
+        <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> bewerten</span>
+        <span><kbd>Leertaste</kbd> überspringen</span>
+        <span><kbd>W</kbd> Wort</span>
+        <span><kbd>U</kbd> rückgängig</span>
+      </div>
+    </div>
+
+    <div class="karte quiz-ende" id="quizEnde" hidden>
+      <div class="gross" id="endeIcon">🎉</div>
+      <h2 id="endeTitel">Runde abgeschlossen</h2>
+      <p id="endeText"></p>
+      <button type="button" class="btn-primaer" id="btnNeueRunde">Neue Runde starten</button>
+    </div>
+  </section>
+
+  <!-- ========== Master ========== -->
+  <section id="ansichtMaster" role="tabpanel" aria-labelledby="tabMaster" hidden>
+    <div class="stat-reihe" id="statReihe"></div>
+    <div class="balken" id="statBalken" aria-hidden="true"></div>
+    <div class="filter-reihe" id="filterReihe">
+      <span class="titel">Hervorheben:</span>
+      <button type="button" class="chip-btn" data-filter="alle" aria-pressed="true">Alle</button>
+      <button type="button" class="chip-btn" data-filter="offen" aria-pressed="false">Unbewertet</button>
+      <button type="button" class="chip-btn" data-filter="schwach" aria-pressed="false">Schwach</button>
+      <button type="button" class="chip-btn" data-filter="gut" aria-pressed="false">Gut</button>
+      <button type="button" class="chip-btn" data-filter="perfekt" aria-pressed="false">Perfekt</button>
+    </div>
+    <div id="masterInhalt"></div>
+    <p class="hinweis">Klicke einen Slot an, um ihn direkt zu bewerten oder ein Wort zu hinterlegen.</p>
+  </section>
+
+  <!-- ========== Daten ========== -->
+  <section id="ansichtDaten" role="tabpanel" aria-labelledby="tabDaten" hidden>
+    <div class="karte daten-abschnitt">
+      <h2>Master exportieren</h2>
+      <p>Dein kompletter Stand (beide Systeme) als JSON – zum Sichern oder zum Übernehmen
+         in dein Major-Projekt. Die Daten liegen sonst nur lokal in diesem Browser.</p>
+      <textarea class="json" id="exportFeld" readonly spellcheck="false"></textarea>
+      <div class="btn-zeile">
+        <button type="button" class="btn-sekundaer" id="btnKopieren">In Zwischenablage kopieren</button>
+        <button type="button" class="btn-sekundaer" id="btnAktualisieren">Aktualisieren</button>
+      </div>
+    </div>
+
+    <div class="karte daten-abschnitt">
+      <h2>Master importieren</h2>
+      <p>Füge hier ein zuvor exportiertes JSON ein.</p>
+      <textarea class="json" id="importFeld" spellcheck="false" placeholder='{"app":"major-master", …}'></textarea>
+      <div class="radio-zeile" role="radiogroup" aria-label="Import-Modus">
+        <label><input type="radio" name="importModus" value="merge" checked> Zusammenführen (Import gewinnt bei Konflikt)</label>
+        <label><input type="radio" name="importModus" value="ersetzen"> Alles ersetzen</label>
+      </div>
+      <div class="btn-zeile">
+        <button type="button" class="btn-sekundaer" id="btnImport">Importieren</button>
+        <span class="hinweis" id="importStatus"></span>
+      </div>
+    </div>
+
+    <div class="karte daten-abschnitt">
+      <h2>Zurücksetzen</h2>
+      <p>Löscht alle Bewertungen und Wörter eines Systems. Zweimal klicken zum Bestätigen.</p>
+      <div class="btn-zeile">
+        <button type="button" class="btn-sekundaer btn-gefahr" id="btnReset99">99er löschen</button>
+        <button type="button" class="btn-sekundaer btn-gefahr" id="btnReset999">999er löschen</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Bearbeitungs-Leiste (Master) -->
+<div class="panel" id="panel" role="dialog" aria-label="Slot bearbeiten" hidden>
+  <div class="zeile1">
+    <span class="slot-name" id="panelSlot">042</span>
+    <span class="datum" id="panelDatum"></span>
+    <button type="button" class="schliessen" id="panelZu" aria-label="Schließen">✕</button>
+  </div>
+  <div class="zeile2" role="group" aria-label="Bewertung setzen">
+    <button type="button" class="btn-klein k-perfekt" data-wert="perfekt"><span class="glyph">✓</span>Perfekt</button>
+    <button type="button" class="btn-klein k-gut" data-wert="gut"><span class="glyph">~</span>Gut</button>
+    <button type="button" class="btn-klein k-schwach" data-wert="schwach"><span class="glyph">!</span>Schwach</button>
+    <button type="button" class="btn-klein k-offen" data-wert=""><span class="glyph">·</span>Unbewertet</button>
+  </div>
+  <input type="text" id="panelWort" placeholder="Wort / Merkbild (optional)" autocomplete="off">
+</div>
+
+<script>
+'use strict';
+(function () {
+  var LS_DATA = 'major-master.v1';
+  var LS_UI = 'major-master.ui.v1';
+
+  var SYSTEME = {
+    '99':  { stellen: 2, gesamt: 100,  label: '99er',  bereichGroesse: 10 },
+    '999': { stellen: 3, gesamt: 1000, label: '999er', bereichGroesse: 100 }
+  };
+  var BEWERTUNGEN = {
+    perfekt: { label: 'Perfekt', glyph: '✓', klasse: 'r-perfekt' },
+    gut:     { label: 'Gut',     glyph: '~',      klasse: 'r-gut' },
+    schwach: { label: 'Schwach', glyph: '!',      klasse: 'r-schwach' }
+  };
+
+  var speicherOk = true;
+  var store = ladeStore();
+  var ui = ladeUI();
+
+  var quiz = { queue: [], runde: { perfekt: 0, gut: 0, schwach: 0, gesamt: 0 } };
+  var letzteAktion = null;   // { sys, key, vorher }
+  var ausgewaehlt = null;    // Slot-Key im Master-Panel
+  var masterGebaut = null;   // System, für das das Raster aktuell im DOM steht
+  var toastTimer = null;
+  var resetScharf = {};      // zweistufige Lösch-Buttons
+
+  // ---------- Speicher ----------
+  function ladeStore() {
+    try {
+      var roh = localStorage.getItem(LS_DATA);
+      if (roh) {
+        var d = JSON.parse(roh);
+        if (d && typeof d === 'object') {
+          return { '99': d['99'] || {}, '999': d['999'] || {} };
+        }
+      }
+    } catch (e) { speicherOk = false; }
+    return { '99': {}, '999': {} };
+  }
+  function speichereStore() {
+    try { localStorage.setItem(LS_DATA, JSON.stringify(store)); }
+    catch (e) { speicherOk = false; zeigeSpeicherWarnung(); }
+  }
+  function ladeUI() {
+    var basis = { system: '99', tab: 'quiz', bereich: 'alle', pool: 'offen', reihenfolge: 'zufall' };
+    try {
+      var roh = localStorage.getItem(LS_UI);
+      if (roh) {
+        var d = JSON.parse(roh);
+        if (d && typeof d === 'object') {
+          for (var k in basis) { if (d[k] !== undefined) basis[k] = d[k]; }
+        }
+      }
+    } catch (e) { speicherOk = false; }
+    if (!SYSTEME[basis.system]) basis.system = '99';
+    return basis;
+  }
+  function speichereUI() {
+    try { localStorage.setItem(LS_UI, JSON.stringify(ui)); } catch (e) {}
+  }
+  function zeigeSpeicherWarnung() {
+    if (!speicherOk) el('speicherWarnung').hidden = false;
+  }
+
+  // ---------- Helfer ----------
+  function el(id) { return document.getElementById(id); }
+  function pad(n, stellen) { return String(n).padStart(stellen, '0'); }
+  function alleKeys(sys) {
+    var cfg = SYSTEME[sys], liste = [];
+    for (var i = 0; i < cfg.gesamt; i++) liste.push(pad(i, cfg.stellen));
+    return liste;
+  }
+  function eintrag(sys, key) { return store[sys][key] || null; }
+  function bewertungVon(sys, key) {
+    var e = eintrag(sys, key);
+    return e && e.bewertung ? e.bewertung : null;
+  }
+  function heuteISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' + pad(d.getDate(), 2);
+  }
+  function fmtDatum(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+    var t = iso.split('-');
+    return t[2] + '.' + t[1] + '.' + t[0];
+  }
+  function mische(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+  function toast(text) {
+    var alt = document.querySelector('.toast');
+    if (alt) alt.remove();
+    var t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = text;
+    document.body.appendChild(t);
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.remove(); }, 2200);
+  }
+
+  function setzeEintrag(sys, key, bewertung, wort) {
+    var e = eintrag(sys, key) || {};
+    var neu = {};
+    if (bewertung) { neu.bewertung = bewertung; neu.datum = heuteISO(); }
+    var w = (wort !== undefined) ? wort : (e.wort || '');
+    if (w) neu.wort = w;
+    if (!neu.bewertung && !neu.wort) delete store[sys][key];
+    else store[sys][key] = neu;
+    speichereStore();
+  }
+
+  // ---------- System & Reiter ----------
+  function setzeSystem(sys) {
+    ui.system = sys;
+    speichereUI();
+    el('sys99').setAttribute('aria-pressed', String(sys === '99'));
+    el('sys999').setAttribute('aria-pressed', String(sys === '999'));
+    fuelleBereichAuswahl();
+    ui.bereich = 'alle';
+    el('wahlBereich').value = 'alle';
+    speichereUI();
+    schliessePanel();
+    baueQueue();
+    if (ui.tab === 'master') zeichneMaster(true);
+  }
+
+  function setzeTab(tab) {
+    ui.tab = tab;
+    speichereUI();
+    var tabs = { quiz: 'tabQuiz', master: 'tabMaster', daten: 'tabDaten' };
+    var ansichten = { quiz: 'ansichtQuiz', master: 'ansichtMaster', daten: 'ansichtDaten' };
+    for (var k in tabs) {
+      el(tabs[k]).setAttribute('aria-selected', String(k === tab));
+      el(ansichten[k]).hidden = (k !== tab);
+    }
+    if (tab !== 'master') schliessePanel();
+    if (tab === 'master') zeichneMaster(false);
+    if (tab === 'daten') fuelleExport();
+  }
+
+  // ---------- Abfrage ----------
+  function fuelleBereichAuswahl() {
+    var cfg = SYSTEME[ui.system];
+    var sel = el('wahlBereich');
+    sel.textContent = '';
+    var optAlle = document.createElement('option');
+    optAlle.value = 'alle';
+    optAlle.textContent = 'Alle (' + pad(0, cfg.stellen) + '–' + pad(cfg.gesamt - 1, cfg.stellen) + ')';
+    sel.appendChild(optAlle);
+    for (var b = 0; b < 10; b++) {
+      var von = b * cfg.bereichGroesse;
+      var bis = von + cfg.bereichGroesse - 1;
+      var o = document.createElement('option');
+      o.value = String(b);
+      o.textContent = pad(von, cfg.stellen) + '–' + pad(bis, cfg.stellen);
+      sel.appendChild(o);
+    }
+    sel.value = ui.bereich === 'alle' ? 'alle' : String(ui.bereich);
+  }
+
+  function poolKeys() {
+    var sys = ui.system, cfg = SYSTEME[sys];
+    var keys = alleKeys(sys);
+    if (ui.bereich !== 'alle') {
+      var b = parseInt(ui.bereich, 10);
+      keys = keys.slice(b * cfg.bereichGroesse, (b + 1) * cfg.bereichGroesse);
+    }
+    return keys.filter(function (k) {
+      var r = bewertungVon(sys, k);
+      switch (ui.pool) {
+        case 'unbewertet': return !r;
+        case 'schwach':    return r === 'schwach';
+        case 'uebung':     return r === 'schwach' || r === 'gut';
+        case 'alle':       return true;
+        default:           return r !== 'perfekt'; // "offen"
+      }
+    });
+  }
+
+  function baueQueue() {
+    quiz.queue = poolKeys();
+    if (ui.reihenfolge === 'zufall') mische(quiz.queue);
+    quiz.runde = { perfekt: 0, gut: 0, schwach: 0, gesamt: 0 };
+    letzteAktion = null;
+    zeichneQuiz();
+  }
+
+  function zeichneQuiz() {
+    var karte = el('quizKarte'), ende = el('quizEnde');
+    el('btnUndo').disabled = !letzteAktion;
+    zeichneTally();
+
+    if (!quiz.queue.length) {
+      karte.hidden = true;
+      ende.hidden = false;
+      if (quiz.runde.gesamt > 0) {
+        el('endeIcon').textContent = '🎉';
+        el('endeTitel').textContent = 'Runde abgeschlossen';
+        el('endeText').textContent = quiz.runde.gesamt + ' Slots bewertet: ' +
+          quiz.runde.perfekt + ' perfekt, ' + quiz.runde.gut + ' gut, ' +
+          quiz.runde.schwach + ' schwach.';
+        el('btnNeueRunde').textContent = 'Neue Runde starten';
+      } else {
+        el('endeIcon').textContent = '🏁';
+        el('endeTitel').textContent = 'Nichts offen in dieser Auswahl';
+        el('endeText').textContent = 'Alle passenden Slots sind bereits erledigt. ' +
+          'Wähle einen anderen Bereich oder Filter – oder freu dich über den Fortschritt.';
+        el('btnNeueRunde').textContent = 'Erneut prüfen';
+      }
+      return;
+    }
+
+    karte.hidden = false;
+    ende.hidden = true;
+
+    var sys = ui.system, key = quiz.queue[0];
+    el('quizZahl').textContent = key;
+    el('quizFortschritt').textContent = 'Noch ' + quiz.queue.length + ' in dieser Runde';
+
+    var bisher = el('quizBisher');
+    bisher.textContent = '';
+    var r = bewertungVon(sys, key);
+    var e = eintrag(sys, key);
+    if (r) {
+      var tag = document.createElement('span');
+      tag.className = 'tag t-' + r;
+      tag.textContent = BEWERTUNGEN[r].glyph + ' Bisher: ' + BEWERTUNGEN[r].label;
+      bisher.appendChild(tag);
+      if (e && e.datum) {
+        var d = document.createElement('span');
+        d.textContent = ' · ' + fmtDatum(e.datum);
+        bisher.appendChild(d);
+      }
+    } else {
+      bisher.textContent = 'Noch unbewertet';
+    }
+
+    var box = el('wortBox');
+    box.open = false;
+    el('quizWort').value = (e && e.wort) ? e.wort : '';
+    el('wortSummary').textContent = (e && e.wort) ? 'Wort / Bild anzeigen' : 'Wort / Bild hinterlegen';
+  }
+
+  function zeichneTally() {
+    var t = el('quizTally');
+    t.textContent = '';
+    var teile = [
+      ['p', quiz.runde.perfekt, 'perfekt'],
+      ['g', quiz.runde.gut, 'gut'],
+      ['s', quiz.runde.schwach, 'schwach']
+    ];
+    teile.forEach(function (teil) {
+      var s = document.createElement('span');
+      var p = document.createElement('i');
+      p.className = 'punkt ' + teil[0];
+      s.appendChild(p);
+      s.appendChild(document.createTextNode(String(teil[1])));
+      s.setAttribute('title', teil[2] + ' in dieser Runde');
+      t.appendChild(s);
+    });
+  }
+
+  function bewerte(wert) {
+    if (!quiz.queue.length) return;
+    var sys = ui.system, key = quiz.queue.shift();
+    var vorher = eintrag(sys, key);
+    letzteAktion = { sys: sys, key: key, vorher: vorher ? JSON.parse(JSON.stringify(vorher)) : null };
+    setzeEintrag(sys, key, wert, undefined);
+    quiz.runde[wert]++;
+    quiz.runde.gesamt++;
+    aktualisiereZelle(sys, key);
+    zeichneQuiz();
+  }
+
+  function ueberspringe() {
+    if (quiz.queue.length < 2) { zeichneQuiz(); return; }
+    quiz.queue.push(quiz.queue.shift());
+    zeichneQuiz();
+  }
+
+  function rueckgaengig() {
+    if (!letzteAktion) return;
+    var a = letzteAktion;
+    var jetzt = eintrag(a.sys, a.key);
+    if (jetzt && jetzt.bewertung && quiz.runde[jetzt.bewertung] > 0) {
+      quiz.runde[jetzt.bewertung]--;
+      quiz.runde.gesamt--;
+    }
+    if (a.vorher) store[a.sys][a.key] = a.vorher;
+    else delete store[a.sys][a.key];
+    speichereStore();
+    if (a.sys === ui.system) quiz.queue.unshift(a.key);
+    letzteAktion = null;
+    aktualisiereZelle(a.sys, a.key);
+    zeichneQuiz();
+  }
+
+  // Wort speichern, ohne die Bewertung anzufassen
+  function speichereWort(sys, key, wort) {
+    var e = eintrag(sys, key) || {};
+    var neu = {};
+    if (e.bewertung) { neu.bewertung = e.bewertung; neu.datum = e.datum || heuteISO(); }
+    if (wort) neu.wort = wort;
+    if (!neu.bewertung && !neu.wort) delete store[sys][key];
+    else store[sys][key] = neu;
+    speichereStore();
+  }
+
+  // ---------- Master ----------
+  function statistik(sys) {
+    var s = { perfekt: 0, gut: 0, schwach: 0, offen: 0, gesamt: SYSTEME[sys].gesamt };
+    var daten = store[sys];
+    for (var k in daten) {
+      var b = daten[k].bewertung;
+      if (b && s[b] !== undefined) s[b]++;
+    }
+    s.offen = s.gesamt - s.perfekt - s.gut - s.schwach;
+    return s;
+  }
+
+  function blockStatistik(sys, block) {
+    var cfg = SYSTEME[sys];
+    var s = { perfekt: 0, gut: 0, schwach: 0, offen: 0 };
+    for (var i = block * cfg.bereichGroesse; i < (block + 1) * cfg.bereichGroesse; i++) {
+      var b = bewertungVon(sys, pad(i, cfg.stellen));
+      if (b) s[b]++; else s.offen++;
+    }
+    return s;
+  }
+
+  function zeichneMaster(erzwingen) {
+    zeichneStatistik();
+    if (masterGebaut !== ui.system || erzwingen) baueRaster();
+  }
+
+  function zeichneStatistik() {
+    var s = statistik(ui.system);
+    var reihe = el('statReihe');
+    reihe.textContent = '';
+    var teile = [
+      ['perfekt', 'Perfekt', BEWERTUNGEN.perfekt.glyph],
+      ['gut', 'Gut', BEWERTUNGEN.gut.glyph],
+      ['schwach', 'Schwach', BEWERTUNGEN.schwach.glyph],
+      ['offen', 'Unbewertet', '·']
+    ];
+    teile.forEach(function (teil) {
+      var kachel = document.createElement('div');
+      kachel.className = 'stat-kachel';
+      var kopf = document.createElement('div');
+      kopf.className = 'kopfzeile';
+      var chip = document.createElement('span');
+      chip.className = 'chip c-' + teil[0];
+      chip.textContent = teil[2];
+      kopf.appendChild(chip);
+      kopf.appendChild(document.createTextNode(teil[1]));
+      var wert = document.createElement('div');
+      wert.className = 'wert';
+      wert.textContent = String(s[teil[0]]);
+      var anteil = document.createElement('div');
+      anteil.className = 'anteil';
+      anteil.textContent = Math.round(s[teil[0]] / s.gesamt * 100) + ' % von ' + s.gesamt;
+      kachel.appendChild(kopf);
+      kachel.appendChild(wert);
+      kachel.appendChild(anteil);
+      reihe.appendChild(kachel);
+    });
+    zeichneBalken(el('statBalken'), s);
+  }
+
+  function zeichneBalken(ziel, s) {
+    ziel.textContent = '';
+    ['perfekt', 'gut', 'schwach', 'offen'].forEach(function (k) {
+      if (!s[k]) return;
+      var seg = document.createElement('div');
+      seg.className = 'b-' + k;
+      seg.style.flexGrow = String(s[k]);
+      seg.style.flexBasis = '0';
+      ziel.appendChild(seg);
+    });
+  }
+
+  function baueRaster() {
+    var sys = ui.system, cfg = SYSTEME[sys];
+    var ziel = el('masterInhalt');
+    ziel.textContent = '';
+    masterGebaut = sys;
+
+    if (sys === '99') {
+      var wrap = document.createElement('div');
+      wrap.className = 'grid-wrap';
+      wrap.dataset.filter = aktiverFilter();
+      wrap.appendChild(baueGrid(sys, 0, cfg.gesamt));
+      ziel.appendChild(wrap);
+      return;
+    }
+
+    for (var b = 0; b < 10; b++) {
+      var det = document.createElement('details');
+      det.className = 'block';
+      det.dataset.block = String(b);
+      if (b === 0) det.open = true;
+      var sum = document.createElement('summary');
+      var titel = document.createElement('span');
+      titel.textContent = pad(b * 100, 3) + '–' + pad(b * 100 + 99, 3);
+      sum.appendChild(titel);
+      var zahlen = document.createElement('span');
+      zahlen.className = 'block-zahlen';
+      sum.appendChild(zahlen);
+      var mini = document.createElement('span');
+      mini.className = 'block-mini';
+      sum.appendChild(mini);
+      det.appendChild(sum);
+      var inhalt = document.createElement('div');
+      inhalt.className = 'inhalt grid-wrap';
+      inhalt.dataset.filter = aktiverFilter();
+      inhalt.appendChild(baueGrid(sys, b * 100, 100));
+      det.appendChild(inhalt);
+      ziel.appendChild(det);
+      aktualisiereBlockKopf(b);
+    }
+  }
+
+  function baueGrid(sys, start, anzahl) {
+    var cfg = SYSTEME[sys];
+    var grid = document.createElement('div');
+    grid.className = 'slot-grid';
+    var frag = document.createDocumentFragment();
+    for (var i = start; i < start + anzahl; i++) {
+      var key = pad(i, cfg.stellen);
+      var zelle = document.createElement('button');
+      zelle.type = 'button';
+      zelle.className = 'cell';
+      zelle.dataset.key = key;
+      zelle.textContent = key;
+      stileZelle(zelle, sys, key);
+      frag.appendChild(zelle);
+    }
+    grid.appendChild(frag);
+    return grid;
+  }
+
+  function stileZelle(zelle, sys, key) {
+    var r = bewertungVon(sys, key);
+    var e = eintrag(sys, key);
+    zelle.classList.remove('r-perfekt', 'r-gut', 'r-schwach', 'r-offen');
+    if (r) {
+      zelle.classList.add(BEWERTUNGEN[r].klasse);
+      zelle.dataset.g = BEWERTUNGEN[r].glyph;
+    } else {
+      zelle.classList.add('r-offen');
+      zelle.dataset.g = '';
+    }
+    var label = 'Slot ' + key + ': ' + (r ? BEWERTUNGEN[r].label : 'unbewertet');
+    if (e && e.wort) label += ' – ' + e.wort;
+    zelle.setAttribute('aria-label', label);
+    zelle.title = label;
+  }
+
+  function aktualisiereZelle(sys, key) {
+    if (masterGebaut !== sys) { zeichneStatistikWennSichtbar(); return; }
+    var zelle = el('masterInhalt').querySelector('.cell[data-key="' + key + '"]');
+    if (zelle) stileZelle(zelle, sys, key);
+    if (sys === '999') aktualisiereBlockKopf(Math.floor(parseInt(key, 10) / 100));
+    zeichneStatistikWennSichtbar();
+  }
+
+  function zeichneStatistikWennSichtbar() {
+    if (ui.tab === 'master') zeichneStatistik();
+  }
+
+  function aktualisiereBlockKopf(block) {
+    var det = el('masterInhalt').querySelector('details.block[data-block="' + block + '"]');
+    if (!det) return;
+    var s = blockStatistik('999', block);
+    det.querySelector('.block-zahlen').textContent =
+      BEWERTUNGEN.perfekt.glyph + ' ' + s.perfekt + ' ~ ' + s.gut +
+      ' ! ' + s.schwach + ' · ' + s.offen;
+    zeichneBalken(det.querySelector('.block-mini'), s);
+  }
+
+  function aktiverFilter() {
+    var aktiv = el('filterReihe').querySelector('.chip-btn[aria-pressed="true"]');
+    return aktiv ? aktiv.dataset.filter : 'alle';
+  }
+
+  function setzeFilter(wert) {
+    el('filterReihe').querySelectorAll('.chip-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.filter === wert));
+    });
+    el('masterInhalt').querySelectorAll('.grid-wrap').forEach(function (w) {
+      w.dataset.filter = wert;
+    });
+  }
+
+  // ---------- Panel ----------
+  function oeffnePanel(key) {
+    ausgewaehlt = key;
+    var sys = ui.system;
+    var e = eintrag(sys, key);
+    el('panelSlot').textContent = key;
+    el('panelDatum').textContent = (e && e.datum) ? 'bewertet am ' + fmtDatum(e.datum) : '';
+    el('panelWort').value = (e && e.wort) ? e.wort : '';
+    var r = bewertungVon(sys, key) || '';
+    el('panel').querySelectorAll('.btn-klein').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.wert === r));
+    });
+    el('panel').hidden = false;
+    document.body.classList.add('panel-offen');
+    el('masterInhalt').querySelectorAll('.cell.ausgewaehlt').forEach(function (c) {
+      c.classList.remove('ausgewaehlt');
+    });
+    var zelle = el('masterInhalt').querySelector('.cell[data-key="' + key + '"]');
+    if (zelle) zelle.classList.add('ausgewaehlt');
+  }
+
+  function schliessePanel() {
+    ausgewaehlt = null;
+    el('panel').hidden = true;
+    document.body.classList.remove('panel-offen');
+    var inhalt = el('masterInhalt');
+    if (inhalt) inhalt.querySelectorAll('.cell.ausgewaehlt').forEach(function (c) {
+      c.classList.remove('ausgewaehlt');
+    });
+  }
+
+  function panelBewerte(wert) {
+    if (!ausgewaehlt) return;
+    var sys = ui.system, key = ausgewaehlt;
+    if (wert) setzeEintrag(sys, key, wert, undefined);
+    else {
+      // Bewertung entfernen, Wort behalten
+      var e = eintrag(sys, key);
+      speichereWort(sys, key, e && e.wort ? e.wort : '');
+    }
+    aktualisiereZelle(sys, key);
+    oeffnePanel(key);
+    if (quiz.queue[0] === key) zeichneQuiz();
+  }
+
+  // ---------- Daten ----------
+  function exportObjekt() {
+    return {
+      app: 'major-master',
+      version: 1,
+      exportiertAm: heuteISO(),
+      systeme: { '99': store['99'], '999': store['999'] }
+    };
+  }
+  function fuelleExport() {
+    el('exportFeld').value = JSON.stringify(exportObjekt(), null, 2);
+  }
+  function kopiereExport() {
+    fuelleExport();
+    var feld = el('exportFeld');
+    var text = feld.value;
+    function fallback() {
+      feld.focus();
+      feld.select();
+      try {
+        if (document.execCommand('copy')) toast('Kopiert ✓');
+        else toast('Bitte manuell kopieren (Strg+C)');
+      } catch (e) { toast('Bitte manuell kopieren (Strg+C)'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('Kopiert ✓'); }, fallback);
+    } else fallback();
+  }
+
+  function importiere() {
+    var status = el('importStatus');
+    status.textContent = '';
+    var roh = el('importFeld').value.trim();
+    if (!roh) { status.textContent = 'Nichts zum Importieren eingefügt.'; return; }
+    var daten;
+    try { daten = JSON.parse(roh); }
+    catch (e) { status.textContent = 'Kein gültiges JSON.'; return; }
+    var systeme = (daten && daten.systeme) ? daten.systeme : daten;
+    if (!systeme || typeof systeme !== 'object' || (!systeme['99'] && !systeme['999'])) {
+      status.textContent = 'Format nicht erkannt – erwartet werden Schlüssel "99" und/oder "999".';
+      return;
+    }
+    var modus = document.querySelector('input[name="importModus"]:checked').value;
+    var uebernommen = 0;
+    ['99', '999'].forEach(function (sys) {
+      var quelle = systeme[sys];
+      if (!quelle || typeof quelle !== 'object') return;
+      if (modus === 'ersetzen') store[sys] = {};
+      var cfg = SYSTEME[sys];
+      for (var key in quelle) {
+        if (!/^\d+$/.test(key)) continue;
+        var norm = pad(parseInt(key, 10), cfg.stellen);
+        if (norm.length !== cfg.stellen || parseInt(norm, 10) >= cfg.gesamt) continue;
+        var q = quelle[key];
+        if (!q || typeof q !== 'object') continue;
+        var neu = {};
+        if (q.bewertung && BEWERTUNGEN[q.bewertung]) {
+          neu.bewertung = q.bewertung;
+          neu.datum = (typeof q.datum === 'string') ? q.datum : heuteISO();
+        }
+        if (typeof q.wort === 'string' && q.wort.trim()) neu.wort = q.wort.trim();
+        if (neu.bewertung || neu.wort) { store[sys][norm] = neu; uebernommen++; }
+      }
+    });
+    speichereStore();
+    status.textContent = uebernommen + ' Slots übernommen.';
+    toast('Import: ' + uebernommen + ' Slots übernommen');
+    masterGebaut = null;
+    baueQueue();
+    if (ui.tab === 'master') zeichneMaster(true);
+    fuelleExport();
+  }
+
+  function resetSystem(sys, knopf) {
+    if (!resetScharf[sys]) {
+      resetScharf[sys] = true;
+      knopf.classList.add('scharf');
+      knopf.textContent = 'Wirklich alles im ' + sys + 'er löschen?';
+      setTimeout(function () {
+        resetScharf[sys] = false;
+        knopf.classList.remove('scharf');
+        knopf.textContent = sys + 'er löschen';
+      }, 4000);
+      return;
+    }
+    resetScharf[sys] = false;
+    knopf.classList.remove('scharf');
+    knopf.textContent = sys + 'er löschen';
+    store[sys] = {};
+    speichereStore();
+    toast(sys + 'er-System zurückgesetzt');
+    masterGebaut = null;
+    schliessePanel();
+    baueQueue();
+    if (ui.tab === 'master') zeichneMaster(true);
+    fuelleExport();
+  }
+
+  // ---------- Ereignisse ----------
+  el('sys99').addEventListener('click', function () { setzeSystem('99'); });
+  el('sys999').addEventListener('click', function () { setzeSystem('999'); });
+  el('tabQuiz').addEventListener('click', function () { setzeTab('quiz'); });
+  el('tabMaster').addEventListener('click', function () { setzeTab('master'); });
+  el('tabDaten').addEventListener('click', function () { setzeTab('daten'); });
+
+  el('wahlBereich').addEventListener('change', function () {
+    ui.bereich = this.value; speichereUI(); baueQueue();
+  });
+  el('wahlPool').addEventListener('change', function () {
+    ui.pool = this.value; speichereUI(); baueQueue();
+  });
+  el('wahlReihenfolge').addEventListener('change', function () {
+    ui.reihenfolge = this.value; speichereUI(); baueQueue();
+  });
+
+  el('btnPerfekt').addEventListener('click', function () { bewerte('perfekt'); });
+  el('btnGut').addEventListener('click', function () { bewerte('gut'); });
+  el('btnSchwach').addEventListener('click', function () { bewerte('schwach'); });
+  el('btnSkip').addEventListener('click', ueberspringe);
+  el('btnUndo').addEventListener('click', rueckgaengig);
+  el('btnNeueRunde').addEventListener('click', baueQueue);
+
+  el('quizWort').addEventListener('change', function () {
+    if (quiz.queue.length) speichereWort(ui.system, quiz.queue[0], this.value.trim());
+    if (quiz.queue.length) aktualisiereZelle(ui.system, quiz.queue[0]);
+  });
+
+  el('filterReihe').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.chip-btn');
+    if (b) setzeFilter(b.dataset.filter);
+  });
+
+  el('masterInhalt').addEventListener('click', function (ev) {
+    var zelle = ev.target.closest('.cell');
+    if (!zelle) return;
+    if (ausgewaehlt === zelle.dataset.key) schliessePanel();
+    else oeffnePanel(zelle.dataset.key);
+  });
+
+  el('panelZu').addEventListener('click', schliessePanel);
+  el('panel').querySelectorAll('.btn-klein').forEach(function (b) {
+    b.addEventListener('click', function () { panelBewerte(this.dataset.wert); });
+  });
+  el('panelWort').addEventListener('change', function () {
+    if (!ausgewaehlt) return;
+    var e = eintrag(ui.system, ausgewaehlt);
+    var neu = {};
+    if (e && e.bewertung) { neu.bewertung = e.bewertung; neu.datum = e.datum; }
+    var w = this.value.trim();
+    if (w) neu.wort = w;
+    if (neu.bewertung || neu.wort) store[ui.system][ausgewaehlt] = neu;
+    else delete store[ui.system][ausgewaehlt];
+    speichereStore();
+    aktualisiereZelle(ui.system, ausgewaehlt);
+  });
+
+  el('btnKopieren').addEventListener('click', kopiereExport);
+  el('btnAktualisieren').addEventListener('click', function () {
+    fuelleExport(); toast('Export aktualisiert');
+  });
+  el('btnImport').addEventListener('click', importiere);
+  el('btnReset99').addEventListener('click', function () { resetSystem('99', this); });
+  el('btnReset999').addEventListener('click', function () { resetSystem('999', this); });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    var ziel = ev.target;
+    var inEingabe = ziel && (ziel.tagName === 'INPUT' || ziel.tagName === 'TEXTAREA' || ziel.tagName === 'SELECT');
+    if (ev.key === 'Escape') {
+      if (inEingabe) ziel.blur();
+      schliessePanel();
+      return;
+    }
+    if (inEingabe) return;
+    if (ui.tab !== 'quiz' || el('quizKarte').hidden) return;
+    switch (ev.key) {
+      case '1': bewerte('perfekt'); ev.preventDefault(); break;
+      case '2': bewerte('gut'); ev.preventDefault(); break;
+      case '3': bewerte('schwach'); ev.preventDefault(); break;
+      case ' ': ueberspringe(); ev.preventDefault(); break;
+      case 'w': case 'W': el('wortBox').open = !el('wortBox').open; ev.preventDefault(); break;
+      case 'u': case 'U': rueckgaengig(); ev.preventDefault(); break;
+    }
+  });
+
+  // ---------- Start ----------
+  zeigeSpeicherWarnung();
+  el('sys99').setAttribute('aria-pressed', String(ui.system === '99'));
+  el('sys999').setAttribute('aria-pressed', String(ui.system === '999'));
+  fuelleBereichAuswahl();
+  el('wahlPool').value = ui.pool;
+  el('wahlReihenfolge').value = ui.reihenfolge;
+  baueQueue();
+  setzeTab(ui.tab);
+  document.documentElement.dataset.appBereit = '1';
+})();
+</script>
+</body>
+</html>
